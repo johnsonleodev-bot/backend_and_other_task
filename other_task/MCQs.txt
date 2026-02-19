@@ -1,0 +1,250 @@
+## 1️⃣ OOP & Design Patterns
+
+**Q1. Which OOP principle hides internal implementation and shows only functionality?**
+A. Inheritance
+B. Polymorphism
+C. Encapsulation
+D. Abstraction
+
+**Answer:** D. Abstraction
+**Explanation:** Abstraction exposes only essential features and hides unnecessary implementation details.
+
+---
+
+**Q2. Which principle allows one class to acquire properties of another class?**
+A. Polymorphism
+B. Encapsulation
+C. Inheritance
+D. Interface
+
+**Answer:** C. Inheritance
+
+---
+
+**Q3. Method overloading is an example of?**
+A. Runtime Polymorphism
+B. Compile-time Polymorphism
+C. Encapsulation
+D. Abstraction
+
+**Answer:** B. Compile-time Polymorphism
+
+---
+
+**Q4. Singleton design pattern ensures?**
+A. Many objects creation
+B. Only one object instance in application
+C. Multiple inheritance
+D. Fast database connection
+
+**Answer:** B. Only one object instance in application
+
+---
+
+**Q5. Factory Pattern is used for?**
+A. Creating objects without exposing instantiation logic
+B. Database connection pooling
+C. Error handling
+D. Thread execution
+
+**Answer:** A. Creating objects without exposing instantiation logic
+
+---
+
+## 2️⃣ REST API & HTTP Status Codes
+
+**Q6. Which HTTP method is used to update complete resource?**
+A. GET
+B. POST
+C. PUT
+D. PATCH
+
+**Answer:** C. PUT
+
+---
+
+**Q7. Which status code means "Resource Created"?**
+A. 200
+B. 201
+C. 204
+D. 404
+
+**Answer:** B. 201
+
+---
+
+**Q8. Which status code means "Unauthorized"?**
+A. 401
+B. 403
+C. 404
+D. 500
+
+**Answer:** A. 401
+
+---
+
+**Q9. 404 means?**
+A. Server Error
+B. Forbidden
+C. Not Found
+D. Bad Request
+
+**Answer:** C. Not Found
+
+---
+
+**Q10. 500 status code indicates?**
+A. Client Error
+B. Server Error
+C. Redirect
+D. Success
+
+**Answer:** B. Server Error
+
+---
+
+## 4️⃣ JavaScript ES6+
+
+**Q15. Which keyword creates block scoped variable?**
+A. var
+B. let
+C. function
+D. static
+
+**Answer:** B. let
+
+---
+
+**Q16. Arrow functions were introduced in?**
+A. ES5
+B. ES6
+C. ES7
+D. ES3
+
+**Answer:** B. ES6
+
+---
+
+**Q17. Spread operator is represented by?**
+A. **
+B. ...
+C. ::
+D. =>
+
+**Answer:** B. ...
+
+---
+
+**Q18. Template literals use?**
+A. ' '
+B. " "
+C. Backticks ` `
+D. //
+
+**Answer:** C. Backticks ` `
+
+---
+
+**Q19. Which method converts JSON string to object?**
+A. JSON.stringify()
+B. JSON.parse()
+C. JSON.object()
+D. JSON.convert()
+
+**Answer:** B. JSON.parse()
+
+---
+
+## 5️⃣ React Lifecycle / Angular Services
+
+**Q20. Which React hook replaces componentDidMount?**
+A. useState
+B. useEffect
+C. useRef
+D. useMemo
+
+**Answer:** B. useEffect
+
+---
+
+**Q21. React state is managed using?**
+A. useState
+B. useClass
+C. useObject
+D. setVariable
+
+**Answer:** A. useState
+
+---
+
+**Q22. Angular services are used for?**
+A. Styling
+B. Data sharing and business logic
+C. HTML rendering
+D. Routing only
+
+**Answer:** B. Data sharing and business logic
+
+---
+
+**Q23. Which hook optimizes performance by memoizing values?**
+A. useEffect
+B. useMemo
+C. useState
+D. useReducer
+
+**Answer:** B. useMemo
+
+---
+
+## 6️⃣ Git & CI/CD Basics
+
+**Q24. Command to create new branch?**
+A. git start
+B. git branch <name>
+C. git create
+D. git new
+
+**Answer:** B. git branch <name>
+
+---
+
+**Q25. Pull latest code from remote?**
+A. git fetch
+B. git clone
+C. git pull
+D. git update
+
+**Answer:** C. git pull
+
+---
+
+**Q26. Merge another branch into current branch?**
+A. git combine
+B. git add
+C. git merge
+D. git attach
+
+**Answer:** C. git merge
+
+---
+
+**Q27. CI in CI/CD stands for?**
+A. Continuous Integration
+B. Code Installation
+C. Continuous Input
+D. Code Injection
+
+**Answer:** A. Continuous Integration
+
+---
+
+**Q28. CD means?**
+A. Continuous Development
+B. Continuous Deployment/Delivery
+C. Code Deployment
+D. Code Distribution
+
+**Answer:** B. Continuous Deployment/Delivery
+
+---

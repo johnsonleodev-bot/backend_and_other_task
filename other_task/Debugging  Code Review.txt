@@ -1,0 +1,154 @@
+1️⃣ Fix a REST API Returning 500 Error
+❌ Buggy Code:
+javascriptconst express = require("express");
+const app = express();
+
+app.get("/user/:id", (req, res) => {
+  const user = getUser(req.params.id); // ❌ No error handling
+  res.json(user.data);                 // ❌ Crashes if user is null/undefined
+});
+
+✅ Fixed Code:
+javascriptconst express = require("express");
+const app = express();
+
+app.get("/user/:id", async (req, res) => {
+  try {
+    const user = await getUser(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({ error: "User not found" }); // ✅ Handle null
+    }
+
+    res.status(200).json(user.data); // ✅ Explicit 200 status
+
+  } catch (err) {
+    console.error("Error fetching user:", err.message);
+    res.status(500).json({ error: "Internal Server Error" }); // ✅ Catch unexpected errors
+  }
+});
+
+🐛 Bugs Fixed:
+
+Missing try/catch → server crashed on any error
+No null check → user.data threw TypeError
+No proper HTTP status codes
+
+
+2️⃣ Resolve UI Bug – State Not Updating (React)
+❌ Buggy Code:
+javascriptimport { useState } from "react";
+
+function App() {
+  const [items, setItems] = useState([1, 2, 3]);
+
+  const addItem = () => {
+    items.push(4);       // ❌ Mutating state directly
+    setItems(items);     // ❌ Same reference, React won't re-render
+  };
+
+  const updateCount = () => {
+    setCount(count + 1); // ❌ count + 1 may use stale value
+    setCount(count + 1);
+  };
+
+  return <button onClick={addItem}>Add</button>;
+}
+
+
+✅ Fixed Code:
+javascriptimport { useState } from "react";
+
+function App() {
+  const [items, setItems] = useState([1, 2, 3]);
+  const [count, setCount] = useState(0);
+
+  const addItem = () => {
+    setItems(prev => [...prev, 4]); // ✅ New array = new reference = re-render
+  };
+
+  const updateCount = () => {
+    setCount(prev => prev + 1); // ✅ Use functional update to avoid stale state
+    setCount(prev => prev + 1);
+  };
+
+  return (
+    <>
+      <button onClick={addItem}>Add Item</button>
+      <button onClick={updateCount}>Count: {count}</button>
+      <p>{items.join(", ")}</p>
+    </>
+  );
+}
+
+
+🐛 Bugs Fixed:
+
+Never mutate state directly — always create a new copy
+Use prev => prev + 1 (functional update) to avoid stale closure bugs
+
+
+3️⃣ Identify Memory Leak / Bad Practice
+❌ Buggy Code (Memory Leak):
+javascriptimport { useState, useEffect } from "react";
+
+function Timer() {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    setInterval(() => {        // ❌ Interval is never cleared
+      setTime(t => t + 1);
+    }, 1000);
+  }, []);
+
+  return <p>Time: {time}</p>;
+}
+
+
+✅ Fixed Code:
+javascriptimport { useState, useEffect } from "react";
+
+function Timer() {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(t => t + 1);
+    }, 1000);
+
+    return () => clearInterval(interval); // ✅ Cleanup on unmount = no memory leak
+
+  }, []);
+
+  return <p>Time: {time}</p>;
+}
+
+
+❌ More Bad Practices to Avoid:
+javascript// ❌ BAD - Event listener never removed
+useEffect(() => {
+  window.addEventListener("resize", handleResize);
+}, []);
+
+// ✅ GOOD - Cleanup on unmount
+useEffect(() => {
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize); // ✅
+}, []);
+
+
+// ❌ BAD - Fetching data with no abort on unmount
+useEffect(() => {
+  fetch("/api/data").then(res => res.json()).then(setData);
+}, []);
+
+// ✅ GOOD - Abort fetch if component unmounts
+useEffect(() => {
+  const controller = new AbortController();
+  fetch("/api/data", { signal: controller.signal })
+    .then(res => res.json())
+    .then(setData)
+    .catch(err => { if (err.name !== "AbortError") console.error(err); });
+
+  return () => controller.abort(); // ✅ Cancel on unmount
+}, []);

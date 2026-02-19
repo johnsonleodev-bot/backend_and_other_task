@@ -1,0 +1,140 @@
+
+## 1. Reverse Words in a Sentence
+
+**Problem:** Given a sentence, reverse the order of words.
+
+**Approach:** Split the sentence into words, reverse the array, then join back.
+
+```javascript
+function reverseWords(sentence) {
+  return sentence.trim().split(" ").reverse().join(" ");
+}
+
+// Test
+console.log(reverseWords("Hello World How Are You"));
+// Output: "You Are How World Hello"
+```
+
+**Time Complexity:** O(n)  
+**Space Complexity:** O(n)
+
+---
+
+## 2. Find First Non-Repeating Character
+
+**Problem:** Given a string, find the first character that does not repeat.
+
+**Approach:** Use a Hash Map to count character frequencies in one pass, then find the first character with count of 1.
+
+```javascript
+function firstNonRepeating(str) {
+  let count = {};
+
+  // First pass: count frequency of each character
+  for (let char of str) {
+    count[char] = (count[char] || 0) + 1;
+  }
+
+  // Second pass: find first character with count 1
+  for (let char of str) {
+    if (count[char] === 1) return char;
+  }
+
+  return null; // No unique character found
+}
+
+// Tests
+console.log(firstNonRepeating("aabbcddeff")); // Output: "c"
+console.log(firstNonRepeating("aabb"));       // Output: null
+```
+
+**Time Complexity:** O(n)  
+**Space Complexity:** O(n)
+
+---
+
+## 3. Check Balanced Parentheses
+
+**Problem:** Given a string with brackets `()`, `{}`, `[]`, check if they are balanced.
+
+**Approach:** Use a Stack. Push opening brackets, pop and match for closing brackets.
+
+```javascript
+function isBalanced(str) {
+  let stack = [];
+  let map = { ")": "(", "}": "{", "]": "[" };
+
+  for (let char of str) {
+    if ("({[".includes(char)) {
+      stack.push(char);                        // Push opening bracket
+    } else if (")}]".includes(char)) {
+      if (stack.pop() !== map[char]) return false; // Mismatch
+    }
+  }
+
+  return stack.length === 0; // Stack must be empty at end
+}
+
+// Tests
+console.log(isBalanced("({[]})"));  // true
+console.log(isBalanced("({[})"));   // false
+console.log(isBalanced("((()))"));  // true
+console.log(isBalanced(""));        // true (edge case)
+```
+
+**Time Complexity:** O(n)  
+**Space Complexity:** O(n)
+
+---
+
+## 4. Optimize Code for Time Complexity
+
+**Problem:** Optimize a slow solution that uses nested loops to find duplicates in an array.
+
+### ❌ Unoptimized — O(n²)
+
+```javascript
+function hasDuplicate_SLOW(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {  // Nested loop = O(n²)
+      if (arr[i] === arr[j]) return true;
+    }
+  }
+  return false;
+}
+```
+
+### ✅ Optimized — O(n)
+
+```javascript
+function hasDuplicate_FAST(arr) {
+  let seen = new Set();  // Hash Set for O(1) lookup
+
+  for (let num of arr) {
+    if (seen.has(num)) return true;  // Duplicate found
+    seen.add(num);
+  }
+
+  return false;
+}
+
+// Tests
+console.log(hasDuplicate_FAST([1, 2, 3, 4, 2])); // true
+console.log(hasDuplicate_FAST([1, 2, 3, 4, 5])); // false
+```
+
+**Before:** O(n²) time | **After:** O(n) time  
+**Key Insight:** Replace nested loops with a Hash Set for O(1) lookups.
+
+---
+
+## 📊 Summary Table
+
+| # | Problem | Approach | Time Complexity | Space Complexity |
+|---|---------|----------|:-----------:|:-----------:|
+| 1 | Reverse Words | `.split().reverse().join()` | O(n) | O(n) |
+| 2 | First Non-Repeating Char | Hash Map (2 passes) | O(n) | O(n) |
+| 3 | Balanced Parentheses | Stack + Map | O(n) | O(n) |
+| 4 | Find Duplicates (Optimized) | Set instead of nested loop | O(n) | O(n) |
+
+---
